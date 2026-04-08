@@ -175,7 +175,7 @@ for idx, migration in enumerate(migrations, 1):
                 "plan_name": plan_name,
                 "target_asset_name": asset_name,
                 "target_asset_lifecycle_state": getattr(asset_details, "lifecycle_state", ""),
-                "excluded_from_migration": getattr(asset_details, "is_excluded_from_migration", ""),
+                "excluded_from_migration": getattr(asset_details, "is_excluded_from_execution", ""),
                 "user_spec_values": flattened_user_spec
             })
 
@@ -186,7 +186,6 @@ if not table_rows:
 print("Migration Report Table")
 print("")
 ordered_user_spec_columns = sorted(user_spec_columns)
-headers = ["Migration Project Name", "Migration Plan Name", "Target Asset Name", "Target Asset Lifecycle State"] + ordered_user_spec_columns
 headers = [
     "Migration Project Name",
     "Migration Plan Name",
